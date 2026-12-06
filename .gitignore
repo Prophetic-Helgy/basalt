@@ -14,3 +14,10 @@ __pycache__/
 /mtp/
 /.ccache/
 .DS_Store
+
+# Native client build output and its WebView2 profile
+/client/_build/
+/client/*.exe
+/client/*.dll
+/client/BasaltClient.exe.WebView2/
+/client/chat-error.log

@@ -10,6 +10,23 @@ on an NVIDIA Blackwell GPU (sm_120) on Linux and Windows x64, and on the DGX Spa
 
 Questions, help or just hanging out: join the [Discord](https://discord.gg/HMakYWw9G6).
 
+## Native Windows client (this fork)
+
+This fork adds a desktop client in [`client/`](client/README.md): a WinForms +
+WebView2 window that starts `basalt serve`, shows a Basalt splash while the
+model loads, then opens the dashboard with a complete chat layer (chat list,
+search, pin/archive, Markdown/JSON export, streaming, images, slash commands
+and per-chat settings). Closing the window stops the server and frees VRAM.
+The client is documented in [English](client/README.md) and
+[Russian](client/README.ru.md).
+
+<p align="center"><img src="client/docs/client.png" alt="The Basalt native client" width="860"></p>
+
+Build the engine with `build-basalt.bat` (Windows) or CMake, then build the
+client with `client\build-client.bat` and run `client\BasaltClient.exe`. The
+example `basalt_config.example.json` targets **Qwen4-35B-A3B**; copy it to
+`basalt_config.json` and put the pack in `models/`.
+
 <p align="center">
   <a href="https://github.com/sponsors/jesdga95"><img src="assets/donate/github.svg" height="44" alt="Sponsor on GitHub"></a>
   <a href="https://ko-fi.com/jesdga"><img src="assets/donate/kofi.svg" height="44" alt="Support on Ko-fi"></a>

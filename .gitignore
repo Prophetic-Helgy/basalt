@@ -21,3 +21,4 @@ __pycache__/
 /client/*.dll
 /client/BasaltClient.exe.WebView2/
 /client/chat-error.log
+/client/language.txt

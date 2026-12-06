@@ -13,6 +13,452 @@
   var DB_STORE = "chats";
   var LOCAL_KEY = "basalt.chats.v1";
   var ACTIVE_KEY = "basalt.activeChat";
+  var LANG_KEY = "basalt.lang";
+
+  var TEXT = {
+    ru: {
+      languageLabel: "EN",
+      languageSwitchTitle: "Переключить на English",
+      yesterday: "вчера",
+      emptyChat: "Пустой чат",
+      error: "Ошибка",
+      thinking: "Думает…",
+      image: "Изображение",
+      emptyMessage: "Пустое сообщение",
+      images: "Изображения",
+      newChat: "Новый чат",
+      copyLower: "копировать",
+      interruptedApp: "Генерация прервана при закрытии приложения.",
+      interruptedChat: "Генерация прервана при закрытии чата.",
+      imageLower: "изображение",
+      chatHistory: "История чатов",
+      searchChats: "Поиск по чатам",
+      clearSearch: "Очистить поиск",
+      chats: "Чаты",
+      archive: "Архив",
+      active: "Активные",
+      archiveCount: "Архив ({n})",
+      modelStatusTitle: "Модель и статус сервера",
+      dashboard: "Дашборд Basalt",
+      openHistory: "Открыть историю чатов",
+      backToChat: "Назад в чат",
+      startConversation: "Начните диалог",
+      exportChat: "Экспорт чата",
+      chatSettings: "Настройки чата",
+      chatActions: "Действия с чатом",
+      emptyTitle: "С чего начнём?",
+      emptyCopy: "Qwen4-35B-A3B работает локально на этой машине. Спросите что угодно — ответ появится здесь, без интернета и облака.",
+      suggestMoe: "Как работает MoE",
+      suggestPromptMoe: "Объясни простыми словами, как работает MoE-модель.",
+      suggestPlan: "План локального запуска",
+      suggestPromptPlan: "Составь план локального запуска большой языковой модели на RTX 5090.",
+      suggestCompare: "Сравнить движки",
+      suggestPromptCompare: "Сравни vLLM, SGLang и Basalt для локального инференса.",
+      suggestDebug: "Разобрать ошибку",
+      suggestPromptDebug: "Помоги разобраться с ошибкой в моём коде.",
+      jumpLatest: "К последнему сообщению",
+      messagePlaceholder: "Сообщение для Qwen4…",
+      messageAria: "Сообщение",
+      attachImages: "Прикрепить изображения",
+      composerSend: "отправить",
+      composerNewline: "перенос",
+      stop: "Стоп",
+      send: "Отправить",
+      ready: "Готово",
+      commands: "Команды",
+      menuUnavailable: "Меню недоступно в этом окне",
+      cancel: "Отмена",
+      noResults: "Ничего не найдено.",
+      archiveEmpty: "Архив пуст. Сюда попадают чаты, которые вы убрали из списка.",
+      noChats: "Пока нет чатов. Начните новый диалог.",
+      you: "Вы",
+      reasoning: "Размышление",
+      copy: "Копировать",
+      retry: "Повторить",
+      branch: "Ветка",
+      quote: "Цитировать",
+      statsCompletion: "↑ {n} ток.",
+      statsInput: "вход {n}",
+      statsTtft: "TTFT {n} мс",
+      statsChars: "{n} симв.",
+      generatingWith: "Генерирует · {title}…",
+      generating: "Генерирует…",
+      serverNotResponding: "Сервер не отвечает",
+      readyWithModel: "Готово · {model}",
+      queued: "В очереди: {n}",
+      modelLoadedTitle: "Модель загружена: {model}",
+      rename: "Переименовать",
+      unpin: "Открепить",
+      pin: "Закрепить",
+      duplicate: "Дублировать",
+      exportMarkdown: "Экспорт Markdown",
+      exportJson: "Экспорт JSON",
+      restoreArchive: "Вернуть из архива",
+      toArchive: "В архив",
+      delete: "Удалить",
+      renameChat: "Переименовать чат",
+      save: "Сохранить",
+      titleEmpty: "Название не может быть пустым.",
+      chatRenamed: "Чат переименован",
+      chatPinned: "Чат закреплён",
+      chatUnpinned: "Чат откреплён",
+      copySuffix: "(копия)",
+      chatCopyCreated: "Создана копия чата",
+      archivedKept: "Чат в архиве (хранится 7 дней)",
+      restoredArchive: "Чат возвращён из архива",
+      deleteChatTitle: "Удалить чат?",
+      deleteChatMessage: "«{title}» и все сообщения будут удалены без возможности восстановления.",
+      chatDeleted: "Чат удалён",
+      alreadyEmpty: "Чат уже пуст",
+      clearChatTitle: "Очистить чат?",
+      clearChatMessage: "Все сообщения в «{title}» будут удалены, сам чат останется.",
+      clear: "Очистить",
+      chatCleared: "Чат очищен",
+      selectOrCreateChat: "Сначала выберите или создайте чат",
+      noMessagesYet: "В чате пока нет сообщений",
+      jsonExportReady: "Экспорт JSON готов",
+      exportHeader: "_Экспорт Basalt · {date} · модель: {model}_",
+      imagesExport: "_Изображения: {names}_",
+      markdownExportReady: "Экспорт Markdown готов",
+      branchSuffix: "{title} — ветка",
+      branchCreated: "Создана ветка чата",
+      nothingToCopy: "Нечего копировать",
+      copied: "Скопировано",
+      copyFailed: "Не удалось скопировать",
+      imagePlaceholder: "[изображение]",
+      createOrSelectChat: "Сначала создайте или выберите чат",
+      settingsTitle: "Настройки чата",
+      model: "Модель",
+      systemInstruction: "Системная инструкция",
+      systemPlaceholder: "Необязательно. Задайте роль или правила для этого чата.",
+      temperature: "Температура (0–2, пусто — по умолчанию)",
+      temperaturePlaceholder: "например 0.7",
+      maxTokens: "Лимит ответа в токенах (пусто — без лимита)",
+      maxTokensPlaceholder: "например 4096",
+      temperatureInvalid: "Температура должна быть числом от 0 до 2.",
+      maxTokensInvalid: "Лимит токенов должен быть положительным числом.",
+      settingsSaved: "Настройки чата сохранены",
+      helpTitle: "Клавиши и команды",
+      helpNewChat: "Новый чат",
+      helpSearch: "Поиск по истории",
+      helpSwitch: "Переключить чат 1–9",
+      helpSend: "Отправить сообщение",
+      helpNewline: "Перенос строки",
+      helpDashboard: "Открыть дашборд",
+      helpCommands: "Команды в поле ввода",
+      gotIt: "Понятно",
+      apiKeyTitle: "API-ключ Basalt",
+      apiKeyMessage: "Сервер запросил ключ доступа. Введите ключ из конфигурации Basalt.",
+      connect: "Подключиться",
+      enterKey: "Введите ключ.",
+      apiKeyRequiredMessage: "Сервер требует API-ключ. Введите его, чтобы продолжить.",
+      apiError: "Basalt ответил ошибкой {status}: {message}",
+      noDescription: "без описания",
+      serverOffline: "Сервер Basalt не отвечает. Проверьте, что модель загружена, и посмотрите serve.log рядом с приложением.",
+      noResponse: "Не удалось получить ответ.",
+      apiKeyRequired: "Требуется API-ключ",
+      modelLoadedStatus: "Модель загружена",
+      modelLoading: "Модель загружается…",
+      serverLoading: "Сервер запущен, модель загружается…",
+      serverDown: "Сервер не отвечает",
+      checkingServer: "Проверка сервера…",
+      modelToast: "Модель: {id}",
+      modelNotLoaded: "Модель ещё не загружена",
+      waitForModel: "Подождите загрузки модели",
+      checkStatus: "Проверить статус",
+      generationStopped: "Генерация остановлена.",
+      noModelResponse: "Модель не вернула ответ.",
+      stoppingGeneration: "Останавливаю генерацию…",
+      stopCurrentFirst: "Сначала остановите текущую генерацию",
+      messageQueued: "Сообщение поставлено в очередь",
+      notImage: "Это не изображение.",
+      imageTooLarge: "Изображение больше 8 МБ.",
+      readFileFailed: "Не удалось прочитать файл.",
+      openImageFailed: "Не удалось открыть изображение.",
+      processImageFailed: "Не удалось обработать изображение.",
+      maxImages: "Можно прикрепить не больше 4 изображений",
+      addImageFailed: "Не удалось добавить изображение",
+      removeImage: "Убрать изображение",
+      slashNewChat: "Новый чат",
+      slashSettings: "Настройки текущего чата",
+      slashModel: "Выбрать модель",
+      slashRename: "Переименовать чат",
+      slashPin: "Закрепить или открепить",
+      slashClear: "Очистить сообщения",
+      slashDelete: "Удалить текущий чат",
+      slashExport: "Экспорт в Markdown",
+      slashJson: "Экспорт в JSON",
+      slashRetry: "Повторить последний ответ",
+      slashBranch: "Сделать ветку от последнего ответа",
+      slashCopy: "Скопировать последний ответ",
+      slashAttach: "Прикрепить изображение",
+      slashStop: "Остановить генерацию",
+      slashNoGeneration: "Сейчас ничего не генерируется",
+      slashDashboard: "Открыть дашборд Basalt",
+      slashHelp: "Клавиши и команды",
+      noBranchResponse: "В чате ещё нет ответа Basalt",
+      removedArchived: "Удалены старые архивные чаты: {n}",
+      historyLoadFailed: "Не удалось загрузить историю чатов"
+    },
+    en: {
+      languageLabel: "RU",
+      languageSwitchTitle: "Switch to Russian",
+      yesterday: "yesterday",
+      emptyChat: "Empty chat",
+      error: "Error",
+      thinking: "Thinking…",
+      image: "Image",
+      emptyMessage: "Empty message",
+      images: "Images",
+      newChat: "New chat",
+      copyLower: "copy",
+      interruptedApp: "Generation interrupted when the app closed.",
+      interruptedChat: "Generation interrupted when the chat closed.",
+      imageLower: "image",
+      chatHistory: "Chat history",
+      searchChats: "Search chats",
+      clearSearch: "Clear search",
+      chats: "Chats",
+      archive: "Archive",
+      active: "Active",
+      archiveCount: "Archive ({n})",
+      modelStatusTitle: "Model and server status",
+      dashboard: "Basalt dashboard",
+      openHistory: "Open chat history",
+      backToChat: "Back to chat",
+      startConversation: "Start a conversation",
+      exportChat: "Export chat",
+      chatSettings: "Chat settings",
+      chatActions: "Chat actions",
+      emptyTitle: "Where should we start?",
+      emptyCopy: "Qwen4-35B-A3B runs locally on this machine. Ask anything — the answer appears here, without internet or cloud.",
+      suggestMoe: "How MoE works",
+      suggestPromptMoe: "Explain in simple terms how an MoE model works.",
+      suggestPlan: "Local deployment plan",
+      suggestPromptPlan: "Make a plan for running a large language model locally on an RTX 5090.",
+      suggestCompare: "Compare engines",
+      suggestPromptCompare: "Compare vLLM, SGLang and Basalt for local inference.",
+      suggestDebug: "Debug an error",
+      suggestPromptDebug: "Help me work through an error in my code.",
+      jumpLatest: "Jump to latest message",
+      messagePlaceholder: "Message Qwen4…",
+      messageAria: "Message",
+      attachImages: "Attach images",
+      composerSend: "send",
+      composerNewline: "new line",
+      stop: "Stop",
+      send: "Send",
+      ready: "Ready",
+      commands: "Commands",
+      menuUnavailable: "The menu is unavailable in this window",
+      cancel: "Cancel",
+      noResults: "No results.",
+      archiveEmpty: "The archive is empty. Chats you remove from the list appear here.",
+      noChats: "No chats yet. Start a new conversation.",
+      you: "You",
+      reasoning: "Reasoning",
+      copy: "Copy",
+      retry: "Retry",
+      branch: "Branch",
+      quote: "Quote",
+      statsCompletion: "↑ {n} tok.",
+      statsInput: "input {n}",
+      statsTtft: "TTFT {n} ms",
+      statsChars: "{n} chars",
+      generatingWith: "Generating · {title}…",
+      generating: "Generating…",
+      serverNotResponding: "The server is not responding",
+      readyWithModel: "Ready · {model}",
+      queued: "Queued: {n}",
+      modelLoadedTitle: "Model loaded: {model}",
+      rename: "Rename",
+      unpin: "Unpin",
+      pin: "Pin",
+      duplicate: "Duplicate",
+      exportMarkdown: "Export Markdown",
+      exportJson: "Export JSON",
+      restoreArchive: "Restore from archive",
+      toArchive: "Archive",
+      delete: "Delete",
+      renameChat: "Rename chat",
+      save: "Save",
+      titleEmpty: "The title cannot be empty.",
+      chatRenamed: "Chat renamed",
+      chatPinned: "Chat pinned",
+      chatUnpinned: "Chat unpinned",
+      copySuffix: "(copy)",
+      chatCopyCreated: "Chat copy created",
+      archivedKept: "Chat archived (kept for 7 days)",
+      restoredArchive: "Chat restored from the archive",
+      deleteChatTitle: "Delete chat?",
+      deleteChatMessage: "\"{title}\" and all messages will be deleted permanently.",
+      chatDeleted: "Chat deleted",
+      alreadyEmpty: "The chat is already empty",
+      clearChatTitle: "Clear chat?",
+      clearChatMessage: "All messages in \"{title}\" will be deleted; the chat itself will stay.",
+      clear: "Clear",
+      chatCleared: "Chat cleared",
+      selectOrCreateChat: "Select or create a chat first",
+      noMessagesYet: "The chat has no messages yet",
+      jsonExportReady: "JSON export ready",
+      exportHeader: "_Basalt export · {date} · model: {model}_",
+      imagesExport: "_Images: {names}_",
+      markdownExportReady: "Markdown export ready",
+      branchSuffix: "{title} — branch",
+      branchCreated: "Chat branch created",
+      nothingToCopy: "Nothing to copy",
+      copied: "Copied",
+      copyFailed: "Copy failed",
+      imagePlaceholder: "[image]",
+      createOrSelectChat: "Create or select a chat first",
+      settingsTitle: "Chat settings",
+      model: "Model",
+      systemInstruction: "System instruction",
+      systemPlaceholder: "Optional. Set a role or rules for this chat.",
+      temperature: "Temperature (0–2, empty — default)",
+      temperaturePlaceholder: "e.g. 0.7",
+      maxTokens: "Response token limit (empty — no limit)",
+      maxTokensPlaceholder: "e.g. 4096",
+      temperatureInvalid: "Temperature must be a number from 0 to 2.",
+      maxTokensInvalid: "The token limit must be a positive number.",
+      settingsSaved: "Chat settings saved",
+      helpTitle: "Keys and commands",
+      helpNewChat: "New chat",
+      helpSearch: "Search history",
+      helpSwitch: "Switch chat 1–9",
+      helpSend: "Send message",
+      helpNewline: "New line",
+      helpDashboard: "Open the dashboard",
+      helpCommands: "Commands in the input",
+      gotIt: "Got it",
+      apiKeyTitle: "Basalt API key",
+      apiKeyMessage: "The server requested an access key. Enter the key from the Basalt configuration.",
+      connect: "Connect",
+      enterKey: "Enter a key.",
+      apiKeyRequiredMessage: "The server requires an API key. Enter it to continue.",
+      apiError: "Basalt returned error {status}: {message}",
+      noDescription: "no description",
+      serverOffline: "The Basalt server is not responding. Check that the model is loaded and look at serve.log next to the app.",
+      noResponse: "Could not get a response.",
+      apiKeyRequired: "API key required",
+      modelLoadedStatus: "Model loaded",
+      modelLoading: "Model loading…",
+      serverLoading: "Server running, model loading…",
+      serverDown: "Server not responding",
+      checkingServer: "Checking the server…",
+      modelToast: "Model: {id}",
+      modelNotLoaded: "Model not loaded yet",
+      waitForModel: "Wait for the model to load",
+      checkStatus: "Check status",
+      generationStopped: "Generation stopped.",
+      noModelResponse: "The model returned no response.",
+      stoppingGeneration: "Stopping generation…",
+      stopCurrentFirst: "Stop the current generation first",
+      messageQueued: "Message queued",
+      notImage: "This is not an image.",
+      imageTooLarge: "The image is larger than 8 MB.",
+      readFileFailed: "Could not read the file.",
+      openImageFailed: "Could not open the image.",
+      processImageFailed: "Could not process the image.",
+      maxImages: "You can attach up to 4 images",
+      addImageFailed: "Could not add the image",
+      removeImage: "Remove image",
+      slashNewChat: "New chat",
+      slashSettings: "Current chat settings",
+      slashModel: "Choose model",
+      slashRename: "Rename chat",
+      slashPin: "Pin or unpin",
+      slashClear: "Clear messages",
+      slashDelete: "Delete current chat",
+      slashExport: "Export to Markdown",
+      slashJson: "Export to JSON",
+      slashRetry: "Retry the last response",
+      slashBranch: "Branch from the last response",
+      slashCopy: "Copy the last response",
+      slashAttach: "Attach an image",
+      slashStop: "Stop generation",
+      slashNoGeneration: "Nothing is generating right now",
+      slashDashboard: "Open the Basalt dashboard",
+      slashHelp: "Keys and commands",
+      noBranchResponse: "No Basalt response in this chat yet",
+      removedArchived: "Removed old archived chats: {n}",
+      historyLoadFailed: "Could not load chat history"
+    }
+  };
+
+  var lang = detectLanguage();
+  var LOCALE = lang === "ru" ? "ru-RU" : "en-US";
+  try { document.documentElement.lang = lang; } catch (e) { /* ignore */ }
+
+  function detectLanguage() {
+    try {
+      var stored = storageGet(LANG_KEY);
+      if (stored === "ru" || stored === "en") return stored;
+    } catch (e) { /* ignore */ }
+    try {
+      var requested = new URLSearchParams(location.search).get("lang");
+      if (requested === "ru" || requested === "en") return requested;
+    } catch (e) { /* ignore */ }
+    var nav = "";
+    try { nav = String(navigator.language || "").toLowerCase(); } catch (e) { /* ignore */ }
+    return nav.indexOf("ru") === 0 ? "ru" : "en";
+  }
+
+  function t(key, vars) {
+    var table = TEXT[lang] || TEXT.en;
+    var value = table[key];
+    if (value == null) value = TEXT.en[key] != null ? TEXT.en[key] : key;
+    if (vars) {
+      value = value.replace(/\{([a-z0-9_]+)\}/gi, function (match, name) {
+        return vars[name] == null ? match : String(vars[name]);
+      });
+    }
+    return value;
+  }
+
+  function messageCount(n) {
+    if (lang === "ru") {
+      var mod10 = n % 10;
+      var mod100 = n % 100;
+      var word = (mod10 === 1 && mod100 !== 11) ? "сообщение" :
+        (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) ? "сообщения" : "сообщений";
+      return n + " " + word;
+    }
+    return n + (n === 1 ? " message" : " messages");
+  }
+
+  function isDefaultChatTitle(title) {
+    return title === "Новый чат" || title === "New chat";
+  }
+
+  // A chat that still has its default title is shown in the current UI
+  // language, even if it was created before the language was switched.
+  function chatDisplayTitle(chat) {
+    if (!chat || !chat.title) return t("newChat");
+    return isDefaultChatTitle(chat.title) ? t("newChat") : chat.title;
+  }
+
+  function setLanguage(code) {
+    if (code !== "ru" && code !== "en") return;
+    storageSet(LANG_KEY, code);
+    var reloaded = false;
+    function reload() {
+      if (reloaded) return;
+      reloaded = true;
+      try { location.reload(); } catch (e) { /* ignore */ }
+    }
+    try {
+      var host = window.chrome && window.chrome.webview && window.chrome.webview.hostObjects;
+      if (host && host.basaltHost && host.basaltHost.SetLanguage) {
+        var result = host.basaltHost.SetLanguage(code);
+        if (result && result.then) result.then(reload, reload);
+        else reload();
+        setTimeout(reload, 800);
+        return;
+      }
+    } catch (e) { /* native host is optional */ }
+    reload();
+  }
 
   var ICONS = {
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -37,6 +483,7 @@
     dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>'
   };
 
@@ -83,14 +530,14 @@
   function formatTime(ts) {
     if (!ts) return "";
     try {
-      return new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" }).format(new Date(ts));
+      return new Intl.DateTimeFormat(LOCALE, { hour: "2-digit", minute: "2-digit" }).format(new Date(ts));
     } catch (e) { return ""; }
   }
 
   function formatDate(ts) {
     if (!ts) return "";
     try {
-      return new Intl.DateTimeFormat("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(ts));
+      return new Intl.DateTimeFormat(LOCALE, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(ts));
     } catch (e) { return ""; }
   }
 
@@ -100,31 +547,31 @@
     var now = new Date();
     if (d.toDateString() === now.toDateString()) return formatTime(ts);
     var yesterday = new Date(now.getTime() - 86400000);
-    if (d.toDateString() === yesterday.toDateString()) return "вчера";
+    if (d.toDateString() === yesterday.toDateString()) return t("yesterday");
     try {
-      return new Intl.DateTimeFormat("ru-RU", { day: "2-digit", month: "short" }).format(d);
+      return new Intl.DateTimeFormat(LOCALE, { day: "2-digit", month: "short" }).format(d);
     } catch (e) { return ""; }
   }
 
   function previewText(chat) {
     var last = chat.messages && chat.messages.length ? chat.messages[chat.messages.length - 1] : null;
-    if (!last) return "Пустой чат";
-    if (last.error) return "Ошибка";
+    if (!last) return t("emptyChat");
+    if (last.error) return t("error");
     var text = (last.content || "").replace(/\s+/g, " ").trim();
-    if (!text && last.reasoning) text = "Думает…";
-    if (!text && last.images && last.images.length) text = "Изображение";
-    if (!text) text = "Пустое сообщение";
+    if (!text && last.reasoning) text = t("thinking");
+    if (!text && last.images && last.images.length) text = t("image");
+    if (!text) text = t("emptyMessage");
     return text.length > 58 ? text.slice(0, 58) + "…" : text;
   }
 
   function deriveTitle(text, images) {
     var clean = (text || "").replace(/\s+/g, " ").trim();
-    if (!clean) return images && images.length ? "Изображения" : "Новый чат";
+    if (!clean) return images && images.length ? t("images") : t("newChat");
     var words = clean.split(" ");
     var title = words.slice(0, 6).join(" ");
     if (title.length > 52) title = title.slice(0, 52).trim();
     if (words.length > 6) title += "…";
-    return title || "Новый чат";
+    return title || t("newChat");
   }
 
   function sanitizeFilename(name) {
@@ -205,7 +652,7 @@
         out.push(
           '<div class="bchat-code"><div class="bchat-code-head"><span>' +
           escapeHtml(lang || "code") +
-          '</span><button type="button" data-copy-code="1">копировать</button></div><pre><code>' +
+          '</span><button type="button" data-copy-code="1">' + escapeHtml(t("copyLower")) + '</button></div><pre><code>' +
           escapeHtml(code.join("\n")) +
           "</code></pre></div>"
         );
@@ -444,7 +891,7 @@
     models: [],
     model: "Qwen4-35B-A3B",
     status: "loading",
-    statusText: "Проверка сервера…",
+    statusText: t("checkingServer"),
     generating: null,
     queue: [],
     attachments: [],
@@ -466,7 +913,7 @@
       images: Array.isArray(message.images) ? message.images.filter(function (img) {
         return img && typeof img.dataUrl === "string";
       }).map(function (img) {
-        return { name: String(img.name || "изображение"), dataUrl: img.dataUrl };
+        return { name: String(img.name || t("imageLower")), dataUrl: img.dataUrl };
       }) : [],
       stats: message.stats || null,
       timings: message.timings || null,
@@ -477,7 +924,7 @@
     };
     if (message.streaming) {
       msg.interrupted = true;
-      if (!msg.content && !msg.reasoning && !msg.error) msg.error = "Генерация прервана при закрытии приложения.";
+      if (!msg.content && !msg.reasoning && !msg.error) msg.error = t("interruptedApp");
     }
     return msg;
   }
@@ -487,7 +934,7 @@
     var now = Date.now();
     var normalized = {
       id: chat.id || uid(),
-      title: String(chat.title || "Новый чат").trim() || "Новый чат",
+      title: String(chat.title || "").trim() || t("newChat"),
       createdAt: chat.createdAt || now,
       updatedAt: chat.updatedAt || chat.createdAt || now,
       pinned: !!chat.pinned,
@@ -524,7 +971,7 @@
     });
     if (query) {
       list = list.filter(function (chat) {
-        if (chat.title.toLowerCase().indexOf(query) >= 0) return true;
+        if (chatDisplayTitle(chat).toLowerCase().indexOf(query) >= 0) return true;
         return chat.messages.some(function (msg) {
           return (msg.content || "").toLowerCase().indexOf(query) >= 0 ||
                  (msg.reasoning || "").toLowerCase().indexOf(query) >= 0;
@@ -562,71 +1009,72 @@
   var root = document.createElement("div");
   root.id = "bchat-root";
   root.innerHTML = [
-    '<aside class="bchat-sidebar" aria-label="История чатов">',
+    '<aside class="bchat-sidebar" aria-label="' + escapeAttr(t("chatHistory")) + '">',
       '<div class="bchat-brand">',
         '<img src="web/mark.svg" alt="" width="30" height="30">',
         '<span class="bchat-wordmark">Basalt</span>',
         '<span class="bchat-version">chat</span>',
       '</div>',
-      '<button class="bchat-new" id="bchat-new" type="button" aria-label="Новый чат">' + ICONS.plus + '<span>Новый чат</span></button>',
+      '<button class="bchat-new" id="bchat-new" type="button" aria-label="' + escapeAttr(t("newChat")) + '">' + ICONS.plus + '<span>' + escapeHtml(t("newChat")) + '</span></button>',
       '<div class="bchat-search" id="bchat-search-wrap">',
         ICONS.search,
-        '<input id="bchat-search" type="search" placeholder="Поиск по чатам" autocomplete="off" spellcheck="false" aria-label="Поиск по чатам">',
-        '<button class="bchat-clear" id="bchat-search-clear" type="button" aria-label="Очистить поиск">' + ICONS.x + '</button>',
+        '<input id="bchat-search" type="search" placeholder="' + escapeAttr(t("searchChats")) + '" autocomplete="off" spellcheck="false" aria-label="' + escapeAttr(t("searchChats")) + '">',
+        '<button class="bchat-clear" id="bchat-search-clear" type="button" aria-label="' + escapeAttr(t("clearSearch")) + '">' + ICONS.x + '</button>',
       '</div>',
-      '<div class="bchat-list-head"><span id="bchat-list-label">Чаты</span><button id="bchat-archive-toggle" type="button">Архив</button></div>',
+      '<div class="bchat-list-head"><span id="bchat-list-label">' + escapeHtml(t("chats")) + '</span><button id="bchat-archive-toggle" type="button">' + escapeHtml(t("archive")) + '</button></div>',
       '<div class="bchat-list" id="bchat-list" role="list"></div>',
       '<div class="bchat-side-foot">',
-        '<button class="bchat-model" id="bchat-model-btn" type="button" title="Модель и статус сервера">',
+        '<button class="bchat-model" id="bchat-model-btn" type="button" title="' + escapeAttr(t("modelStatusTitle")) + '">',
           '<span class="bchat-status-dot" id="bchat-status-dot"></span>',
           '<span class="bchat-model-name" id="bchat-model-name">Qwen4-35B-A3B</span>',
         '</button>',
-        '<button class="bchat-side-link" id="bchat-dashboard-btn" type="button">' + ICONS.dashboard + '<span>Дашборд Basalt</span></button>',
+        '<button class="bchat-side-link" id="bchat-dashboard-btn" type="button">' + ICONS.dashboard + '<span>' + escapeHtml(t("dashboard")) + '</span></button>',
+        '<button class="bchat-side-link bchat-lang" id="bchat-lang-btn" type="button" title="' + escapeAttr(t("languageSwitchTitle")) + '" aria-label="' + escapeAttr(t("languageSwitchTitle")) + '">' + ICONS.globe + '<span id="bchat-lang-label">' + escapeHtml(t("languageLabel")) + '</span></button>',
       '</div>',
     '</aside>',
     '<div class="bchat-backdrop" id="bchat-backdrop"></div>',
     '<main class="bchat-main">',
       '<header class="bchat-top">',
-        '<button class="bchat-menu-btn" id="bchat-menu-btn" type="button" aria-label="Открыть историю чатов">' + ICONS.menu + '</button>',
-        '<div class="bchat-title-wrap"><h1 class="bchat-title" id="bchat-title">Новый чат</h1><div class="bchat-subtitle" id="bchat-subtitle">Начните диалог</div></div>',
+        '<button class="bchat-menu-btn" id="bchat-menu-btn" type="button" aria-label="' + escapeAttr(t("openHistory")) + '">' + ICONS.menu + '</button>',
+        '<div class="bchat-title-wrap"><h1 class="bchat-title" id="bchat-title">' + escapeHtml(t("newChat")) + '</h1><div class="bchat-subtitle" id="bchat-subtitle">' + escapeHtml(t("startConversation")) + '</div></div>',
         '<div class="bchat-actions">',
-          '<button class="bchat-icon-btn" id="bchat-export-btn" type="button" title="Экспорт чата" aria-label="Экспорт чата">' + ICONS.download + '</button>',
-          '<button class="bchat-icon-btn" id="bchat-settings-btn" type="button" title="Настройки чата" aria-label="Настройки чата">' + ICONS.settings + '</button>',
-          '<button class="bchat-icon-btn" id="bchat-more-btn" type="button" title="Действия с чатом" aria-label="Действия с чатом">' + ICONS.more + '</button>',
+          '<button class="bchat-icon-btn" id="bchat-export-btn" type="button" title="' + escapeAttr(t("exportChat")) + '" aria-label="' + escapeAttr(t("exportChat")) + '">' + ICONS.download + '</button>',
+          '<button class="bchat-icon-btn" id="bchat-settings-btn" type="button" title="' + escapeAttr(t("chatSettings")) + '" aria-label="' + escapeAttr(t("chatSettings")) + '">' + ICONS.settings + '</button>',
+          '<button class="bchat-icon-btn" id="bchat-more-btn" type="button" title="' + escapeAttr(t("chatActions")) + '" aria-label="' + escapeAttr(t("chatActions")) + '">' + ICONS.more + '</button>',
         '</div>',
       '</header>',
       '<div class="bchat-scroll" id="bchat-scroll">',
         '<div class="bchat-thread" id="bchat-thread"></div>',
         '<div class="bchat-empty" id="bchat-empty">',
           '<img class="bchat-empty-logo" src="web/mark.svg" alt="Basalt">',
-          '<h2 class="bchat-empty-title">С чего начнём?</h2>',
-          '<p class="bchat-empty-copy">Qwen4-35B-A3B работает локально на этой машине. Спросите что угодно — ответ появится здесь, без интернета и облака.</p>',
+          '<h2 class="bchat-empty-title">' + escapeHtml(t("emptyTitle")) + '</h2>',
+          '<p class="bchat-empty-copy">' + escapeHtml(t("emptyCopy")) + '</p>',
           '<div class="bchat-suggestions">',
-            '<button class="bchat-suggestion" type="button" data-prompt="Объясни простыми словами, как работает MoE-модель.">Как работает MoE</button>',
-            '<button class="bchat-suggestion" type="button" data-prompt="Составь план локального запуска большой языковой модели на RTX 5090.">План локального запуска</button>',
-            '<button class="bchat-suggestion" type="button" data-prompt="Сравни vLLM, SGLang и Basalt для локального инференса.">Сравнить движки</button>',
-            '<button class="bchat-suggestion" type="button" data-prompt="Помоги разобраться с ошибкой в моём коде.">Разобрать ошибку</button>',
+            '<button class="bchat-suggestion" type="button" data-prompt="' + escapeAttr(t("suggestPromptMoe")) + '">' + escapeHtml(t("suggestMoe")) + '</button>',
+            '<button class="bchat-suggestion" type="button" data-prompt="' + escapeAttr(t("suggestPromptPlan")) + '">' + escapeHtml(t("suggestPlan")) + '</button>',
+            '<button class="bchat-suggestion" type="button" data-prompt="' + escapeAttr(t("suggestPromptCompare")) + '">' + escapeHtml(t("suggestCompare")) + '</button>',
+            '<button class="bchat-suggestion" type="button" data-prompt="' + escapeAttr(t("suggestPromptDebug")) + '">' + escapeHtml(t("suggestDebug")) + '</button>',
           '</div>',
         '</div>',
       '</div>',
-      '<button class="bchat-scroll-bottom" id="bchat-scroll-bottom" type="button" aria-label="К последнему сообщению" hidden>' + ICONS.down + '</button>',
+      '<button class="bchat-scroll-bottom" id="bchat-scroll-bottom" type="button" aria-label="' + escapeAttr(t("jumpLatest")) + '" hidden>' + ICONS.down + '</button>',
       '<div class="bchat-composer-wrap">',
         '<div class="bchat-composer">',
           '<div class="bchat-attach-strip" id="bchat-attach-strip"></div>',
           '<div class="bchat-form" id="bchat-form">',
-            '<textarea class="bchat-input" id="bchat-input" rows="1" placeholder="Сообщение для Qwen4…" aria-label="Сообщение"></textarea>',
+            '<textarea class="bchat-input" id="bchat-input" rows="1" placeholder="' + escapeAttr(t("messagePlaceholder")) + '" aria-label="' + escapeAttr(t("messageAria")) + '"></textarea>',
             '<div class="bchat-composer-bar">',
-              '<button class="bchat-tool-btn" id="bchat-attach-btn" type="button" title="Прикрепить изображения" aria-label="Прикрепить изображения">' + ICONS.image + '</button>',
-              '<span class="bchat-hint"><kbd>Enter</kbd> отправить · <kbd>Shift+Enter</kbd> перенос</span>',
-              '<button class="bchat-stop" id="bchat-stop" type="button" hidden>' + ICONS.stop + '<span>Стоп</span></button>',
-              '<button class="bchat-send" id="bchat-send" type="button" title="Отправить" aria-label="Отправить">' + ICONS.send + '</button>',
+              '<button class="bchat-tool-btn" id="bchat-attach-btn" type="button" title="' + escapeAttr(t("attachImages")) + '" aria-label="' + escapeAttr(t("attachImages")) + '">' + ICONS.image + '</button>',
+              '<span class="bchat-hint"><kbd>Enter</kbd> ' + escapeHtml(t("composerSend")) + ' · <kbd>Shift+Enter</kbd> ' + escapeHtml(t("composerNewline")) + '</span>',
+              '<button class="bchat-stop" id="bchat-stop" type="button" hidden>' + ICONS.stop + '<span>' + escapeHtml(t("stop")) + '</span></button>',
+              '<button class="bchat-send" id="bchat-send" type="button" title="' + escapeAttr(t("send")) + '" aria-label="' + escapeAttr(t("send")) + '">' + ICONS.send + '</button>',
             '</div>',
           '</div>',
-          '<div class="bchat-composer-foot"><span id="bchat-foot-status">Готово</span><span id="bchat-queue-status"></span></div>',
+          '<div class="bchat-composer-foot"><span id="bchat-foot-status">' + escapeHtml(t("ready")) + '</span><span id="bchat-queue-status"></span></div>',
         '</div>',
       '</div>',
     '</main>',
-    '<div class="bchat-slash" id="bchat-slash" role="listbox" aria-label="Команды"></div>',
+    '<div class="bchat-slash" id="bchat-slash" role="listbox" aria-label="' + escapeAttr(t("commands")) + '"></div>',
     '<div class="bchat-menu" id="bchat-menu" popover></div>',
     '<div class="bchat-toast" id="bchat-toast" role="status" aria-live="polite"></div>',
     '<dialog class="bchat-dialog" id="bchat-dialog"></dialog>',
@@ -637,7 +1085,7 @@
   var returnButton = document.createElement("button");
   returnButton.id = "bchat-return";
   returnButton.type = "button";
-  returnButton.innerHTML = ICONS.back + '<span>Назад в чат</span>';
+  returnButton.innerHTML = ICONS.back + '<span>' + escapeHtml(t("backToChat")) + '</span>';
   document.body.appendChild(returnButton);
 
   var refs = {
@@ -653,6 +1101,7 @@
     modelName: $("bchat-model-name"),
     statusDot: $("bchat-status-dot"),
     dashboardButton: $("bchat-dashboard-btn"),
+    langButton: $("bchat-lang-btn"),
     backdrop: $("bchat-backdrop"),
     menuButton: $("bchat-menu-btn"),
     title: $("bchat-title"),
@@ -728,7 +1177,7 @@
       refs.dialog.returnValue = "";
 
       var cancelButton = options.cancel === false ? "" :
-        '<button class="bchat-dialog-btn" type="button" data-dialog-cancel="1">' + escapeHtml(options.cancel || "Отмена") + "</button>";
+        '<button class="bchat-dialog-btn" type="button" data-dialog-cancel="1">' + escapeHtml(options.cancel || t("cancel")) + "</button>";
       var confirmClass = "bchat-dialog-btn " + (options.danger ? "bchat-danger" : "bchat-primary");
 
       refs.dialog.innerHTML =
@@ -815,7 +1264,7 @@
     try {
       refs.menu.showPopover();
     } catch (e) {
-      toast("Меню недоступно в этом окне", true);
+      toast(t("menuUnavailable"), true);
       return;
     }
 
@@ -840,15 +1289,15 @@
     var count = archivedCount();
     refs.list.innerHTML = "";
 
-    refs.listLabel.textContent = state.archivedView ? "Архив" : "Чаты";
-    refs.archiveToggle.textContent = state.archivedView ? "Активные" : (count ? "Архив (" + count + ")" : "Архив");
+    refs.listLabel.textContent = state.archivedView ? t("archive") : t("chats");
+    refs.archiveToggle.textContent = state.archivedView ? t("active") : (count ? t("archiveCount", { n: count }) : t("archive"));
 
     if (!list.length) {
       var empty = document.createElement("div");
       empty.className = "bchat-empty-list";
-      if (state.query.trim()) empty.textContent = "Ничего не найдено.";
-      else if (state.archivedView) empty.textContent = "Архив пуст. Сюда попадают чаты, которые вы убрали из списка.";
-      else empty.textContent = "Пока нет чатов. Начните новый диалог.";
+      if (state.query.trim()) empty.textContent = t("noResults");
+      else if (state.archivedView) empty.textContent = t("archiveEmpty");
+      else empty.textContent = t("noChats");
       refs.list.appendChild(empty);
       return;
     }
@@ -864,7 +1313,7 @@
       open.innerHTML =
         '<span class="bchat-row-top">' +
           (chat.pinned ? '<span class="bchat-pin">' + ICONS.pin + "</span>" : "") +
-          '<span class="bchat-row-title">' + escapeHtml(chat.title) + "</span>" +
+          '<span class="bchat-row-title">' + escapeHtml(chatDisplayTitle(chat)) + "</span>" +
         "</span>" +
         '<span class="bchat-row-meta">' +
           (chat.unread ? '<span class="bchat-dot"></span>' : "") +
@@ -880,7 +1329,7 @@
       more.type = "button";
       more.className = "bchat-more";
       more.innerHTML = ICONS.more;
-      more.setAttribute("aria-label", "Действия с чатом");
+      more.setAttribute("aria-label", t("chatActions"));
       more.addEventListener("click", function (event) {
         event.stopPropagation();
         openMenu(more, chatMenuItems(chat));
@@ -892,13 +1341,13 @@
 
   function renderTitle() {
     var chat = activeChat();
-    refs.title.textContent = chat ? chat.title : "Новый чат";
+    refs.title.textContent = chat ? chatDisplayTitle(chat) : t("newChat");
     if (!chat) {
-      refs.subtitle.textContent = "Начните диалог";
+      refs.subtitle.textContent = t("startConversation");
     } else if (state.generating && state.generating.chatId === chat.id) {
-      refs.subtitle.textContent = "Генерирует · " + (chat.model || state.model);
+      refs.subtitle.textContent = t("generatingWith", { title: chat.model || state.model });
     } else {
-      refs.subtitle.textContent = chat.messages.length + " сообщений · " + (chat.model || state.model);
+      refs.subtitle.textContent = messageCount(chat.messages.length) + " · " + (chat.model || state.model);
     }
     refs.exportButton.disabled = !chat;
     refs.settingsButton.disabled = !chat;
@@ -917,7 +1366,7 @@
     el.className = "bchat-msg " + message.role + (message.streaming ? " streaming" : "");
     el.dataset.mid = message.id;
 
-    var who = message.role === "user" ? "Вы" : "Basalt";
+    var who = message.role === "user" ? t("you") : "Basalt";
     el.innerHTML =
       '<div class="bchat-msg-head"><span class="bchat-msg-who">' + who + "</span>" +
       '<span class="bchat-msg-time">' + escapeHtml(formatTime(message.createdAt)) + "</span></div>";
@@ -936,7 +1385,7 @@
           frame.className = "bchat-photo";
           var img = document.createElement("img");
           img.src = image.dataUrl;
-          img.alt = image.name || "изображение";
+          img.alt = image.name || t("imageLower");
           img.loading = "lazy";
           frame.appendChild(img);
           photos.appendChild(frame);
@@ -947,14 +1396,14 @@
       var reasoning = document.createElement("details");
       reasoning.className = "bchat-reasoning";
       reasoning.hidden = !message.reasoning;
-      reasoning.innerHTML = "<summary>Размышление</summary><div class=\"bchat-reasoning-text\"></div>";
+      reasoning.innerHTML = "<summary>" + escapeHtml(t("reasoning")) + "</summary><div class=\"bchat-reasoning-text\"></div>";
       reasoning.querySelector(".bchat-reasoning-text").textContent = message.reasoning || "";
       if (message.streaming && message.reasoning) reasoning.open = true;
       el.appendChild(reasoning);
 
       var body = document.createElement("div");
       body.className = "bchat-md";
-      body.innerHTML = message.content ? renderMd(message.content) : (message.streaming ? '<span class="bchat-thinking">Думает…</span>' : "");
+      body.innerHTML = message.content ? renderMd(message.content) : (message.streaming ? '<span class="bchat-thinking">' + escapeHtml(t("thinking")) + '</span>' : "");
       el.appendChild(body);
 
       var error = document.createElement("div");
@@ -973,12 +1422,12 @@
     var actions = document.createElement("div");
     actions.className = "bchat-msg-actions";
     var buttons = [];
-    buttons.push(actionButton("copy", "Копировать", ICONS.copy, message.id));
+    buttons.push(actionButton("copy", t("copy"), ICONS.copy, message.id));
     if (message.role === "assistant") {
-      if (isLastAssistant) buttons.push(actionButton("retry", "Повторить", ICONS.retry, message.id));
-      buttons.push(actionButton("branch", "Ветка", ICONS.branch, message.id));
+      if (isLastAssistant) buttons.push(actionButton("retry", t("retry"), ICONS.retry, message.id));
+      buttons.push(actionButton("branch", t("branch"), ICONS.branch, message.id));
     }
-    buttons.push(actionButton("quote", "Цитировать", ICONS.quote, message.id));
+    buttons.push(actionButton("quote", t("quote"), ICONS.quote, message.id));
     actions.innerHTML = buttons.join("");
     el.appendChild(actions);
     return el;
@@ -995,8 +1444,8 @@
     var timings = message.timings || {};
     var completion = typeof usage.completion_tokens === "number" ? usage.completion_tokens : null;
     var prompt = typeof usage.prompt_tokens === "number" ? usage.prompt_tokens : null;
-    if (completion !== null) bits.push("↑ " + completion + " ток.");
-    if (prompt !== null) bits.push("вход " + prompt);
+    if (completion !== null) bits.push(t("statsCompletion", { n: completion }));
+    if (prompt !== null) bits.push(t("statsInput", { n: prompt }));
     var tps = null;
     Object.keys(timings).forEach(function (key) {
       if (tps !== null) return;
@@ -1005,8 +1454,8 @@
       }
     });
     if (tps !== null && isFinite(tps)) bits.push(tps.toFixed(1) + " tok/s");
-    if (typeof timings.ttft_ms === "number") bits.push("TTFT " + Math.round(timings.ttft_ms) + " мс");
-    if (!bits.length && message.content) bits.push(message.content.length + " симв.");
+    if (typeof timings.ttft_ms === "number") bits.push(t("statsTtft", { n: Math.round(timings.ttft_ms) }));
+    if (!bits.length && message.content) bits.push(t("statsChars", { n: message.content.length }));
     return bits.map(function (bit) {
       return '<span class="' + (/tok\/s|TTFT/.test(bit) ? "bchat-stats-ok" : "") + '">' + escapeHtml(bit) + "</span>";
     }).join("");
@@ -1023,7 +1472,7 @@
     var body = el.querySelector(".bchat-md");
     if (body) {
       body.innerHTML = message.content ? renderMd(message.content) :
-        (message.streaming ? '<span class="bchat-thinking">Думает…</span>' : "");
+        (message.streaming ? '<span class="bchat-thinking">' + escapeHtml(t("thinking")) + '</span>' : "");
     }
     var error = el.querySelector(".bchat-msg-error");
     if (error) {
@@ -1067,13 +1516,13 @@
       frame.className = "bchat-photo";
       var img = document.createElement("img");
       img.src = attachment.dataUrl;
-      img.alt = attachment.name || "изображение";
+      img.alt = attachment.name || t("imageLower");
       frame.appendChild(img);
       var remove = document.createElement("button");
       remove.type = "button";
       remove.className = "bchat-photo-remove";
       remove.innerHTML = ICONS.x;
-      remove.setAttribute("aria-label", "Убрать изображение");
+      remove.setAttribute("aria-label", t("removeImage"));
       remove.addEventListener("click", function () {
         state.attachments.splice(index, 1);
         renderAttachments();
@@ -1089,16 +1538,16 @@
     refs.stopButton.hidden = !state.generating;
     if (state.generating) {
       var chat = findChat(state.generating.chatId);
-      refs.footStatus.textContent = "Генерирует" + (chat ? " · " + chat.title : "") + "…";
+      refs.footStatus.textContent = chat ? t("generatingWith", { title: chatDisplayTitle(chat) }) : t("generating");
     } else if (state.status === "error") {
-      refs.footStatus.textContent = state.statusText || "Сервер не отвечает";
+      refs.footStatus.textContent = state.statusText || t("serverNotResponding");
     } else {
-      refs.footStatus.textContent = "Готово · " + state.model;
+      refs.footStatus.textContent = t("readyWithModel", { model: state.model });
     }
-    refs.queueStatus.textContent = state.queue.length ? "В очереди: " + state.queue.length : "";
+    refs.queueStatus.textContent = state.queue.length ? t("queued", { n: state.queue.length }) : "";
     refs.modelName.textContent = state.model || "Qwen4-35B-A3B";
     refs.statusDot.className = "bchat-status-dot " + (state.status === "ready" ? "is-loaded" : state.status === "error" ? "is-error" : "is-loading");
-    refs.modelButton.title = state.status === "ready" ? "Модель загружена: " + state.model : state.statusText;
+    refs.modelButton.title = state.status === "ready" ? t("modelLoadedTitle", { model: state.model }) : state.statusText;
   }
 
   function renderAll() {
@@ -1160,7 +1609,7 @@
   function createChat() {
     var chat = {
       id: uid(),
-      title: "Новый чат",
+      title: t("newChat"),
       createdAt: Date.now(),
       updatedAt: Date.now(),
       pinned: false,
@@ -1201,15 +1650,15 @@
 
   function chatMenuItems(chat) {
     return [
-      { label: "Переименовать", icon: ICONS.rename, action: function () { renameChat(chat.id); } },
-      { label: chat.pinned ? "Открепить" : "Закрепить", icon: ICONS.pin, action: function () { togglePin(chat.id); } },
-      { label: "Дублировать", icon: ICONS.duplicate, action: function () { duplicateChat(chat.id); } },
+      { label: t("rename"), icon: ICONS.rename, action: function () { renameChat(chat.id); } },
+      { label: chat.pinned ? t("unpin") : t("pin"), icon: ICONS.pin, action: function () { togglePin(chat.id); } },
+      { label: t("duplicate"), icon: ICONS.duplicate, action: function () { duplicateChat(chat.id); } },
       { separator: true },
-      { label: "Экспорт Markdown", icon: ICONS.download, action: function () { exportChat(chat.id, "md"); } },
-      { label: "Экспорт JSON", icon: ICONS.download, action: function () { exportChat(chat.id, "json"); } },
+      { label: t("exportMarkdown"), icon: ICONS.download, action: function () { exportChat(chat.id, "md"); } },
+      { label: t("exportJson"), icon: ICONS.download, action: function () { exportChat(chat.id, "json"); } },
       { separator: true },
-      { label: chat.archived ? "Вернуть из архива" : "В архив", icon: ICONS.archive, action: function () { archiveChat(chat.id); } },
-      { label: "Удалить", icon: ICONS.trash, danger: true, action: function () { deleteChat(chat.id); } }
+      { label: chat.archived ? t("restoreArchive") : t("toArchive"), icon: ICONS.archive, action: function () { archiveChat(chat.id); } },
+      { label: t("delete"), icon: ICONS.trash, danger: true, action: function () { deleteChat(chat.id); } }
     ];
   }
 
@@ -1217,15 +1666,15 @@
     var chat = findChat(id);
     if (!chat) return;
     openDialog({
-      title: "Переименовать чат",
-      html: '<input class="bchat-dialog-input" data-field="title" maxlength="120" value="' + escapeAttr(chat.title) + '" autofocus>',
-      confirm: "Сохранить",
+      title: t("renameChat"),
+      html: '<input class="bchat-dialog-input" data-field="title" maxlength="120" value="' + escapeAttr(chatDisplayTitle(chat)) + '" autofocus>',
+      confirm: t("save"),
       onMount: function (dialog) {
         var input = dialog.querySelector("[data-field=title]");
         if (input) input.select();
       },
       validate: function (values) {
-        return values.title.trim() ? null : "Название не может быть пустым.";
+        return values.title.trim() ? null : t("titleEmpty");
       }
     }).then(function (result) {
       if (!result.ok) return;
@@ -1234,7 +1683,7 @@
       saveNow(chat);
       renderSidebar();
       renderTitle();
-      toast("Чат переименован");
+      toast(t("chatRenamed"));
     });
   }
 
@@ -1244,7 +1693,7 @@
     chat.pinned = !chat.pinned;
     saveNow(chat);
     renderSidebar();
-    toast(chat.pinned ? "Чат закреплён" : "Чат откреплён");
+    toast(chat.pinned ? t("chatPinned") : t("chatUnpinned"));
   }
 
   function duplicateChat(id) {
@@ -1253,7 +1702,7 @@
     var now = Date.now();
     var copy = {
       id: uid(),
-      title: source.title + " (копия)",
+      title: source.title + " " + t("copySuffix"),
       createdAt: now,
       updatedAt: now,
       pinned: false,
@@ -1288,7 +1737,7 @@
     state.chats.push(copy);
     saveNow(copy);
     setActive(copy.id);
-    toast("Создана копия чата");
+    toast(t("chatCopyCreated"));
   }
 
   function archiveChat(id) {
@@ -1302,16 +1751,16 @@
       storageSet(ACTIVE_KEY, "");
     }
     renderAll();
-    toast(chat.archived ? "Чат в архиве (хранится 7 дней)" : "Чат возвращён из архива");
+    toast(chat.archived ? t("archivedKept") : t("restoredArchive"));
   }
 
   function deleteChat(id) {
     var chat = findChat(id);
     if (!chat) return;
     openDialog({
-      title: "Удалить чат?",
-      message: "«" + chat.title + "» и все сообщения будут удалены без возможности восстановления.",
-      confirm: "Удалить",
+      title: t("deleteChatTitle"),
+      message: t("deleteChatMessage", { title: chatDisplayTitle(chat) }),
+      confirm: t("delete"),
       danger: true
     }).then(function (result) {
       if (!result.ok) return;
@@ -1322,7 +1771,7 @@
       }
       deleteChatStorage(id);
       renderAll();
-      toast("Чат удалён");
+      toast(t("chatDeleted"));
     });
   }
 
@@ -1330,13 +1779,13 @@
     var chat = activeChat();
     if (!chat) return;
     if (!chat.messages.length) {
-      toast("Чат уже пуст");
+      toast(t("alreadyEmpty"));
       return;
     }
     openDialog({
-      title: "Очистить чат?",
-      message: "Все сообщения в «" + chat.title + "» будут удалены, сам чат останется.",
-      confirm: "Очистить",
+      title: t("clearChatTitle"),
+      message: t("clearChatMessage", { title: chatDisplayTitle(chat) }),
+      confirm: t("clear"),
       danger: true
     }).then(function (result) {
       if (!result.ok) return;
@@ -1344,7 +1793,7 @@
       chat.updatedAt = Date.now();
       saveNow(chat);
       renderAll();
-      toast("Чат очищен");
+      toast(t("chatCleared"));
     });
   }
 
@@ -1363,41 +1812,41 @@
   function exportChat(id, format) {
     var chat = id ? findChat(id) : activeChat();
     if (!chat) {
-      toast("Сначала выберите или создайте чат", true);
+      toast(t("selectOrCreateChat"), true);
       return;
     }
     if (!chat.messages.length) {
-      toast("В чате пока нет сообщений", true);
+      toast(t("noMessagesYet"), true);
       return;
     }
-    var base = sanitizeFilename(chat.title);
+    var base = sanitizeFilename(chatDisplayTitle(chat));
     if (format === "json") {
       downloadText(base + ".json", JSON.stringify({
         exportedAt: new Date().toISOString(),
         application: "Basalt",
         chat: chat
       }, null, 2), "application/json;charset=utf-8");
-      toast("Экспорт JSON готов");
+      toast(t("jsonExportReady"));
       return;
     }
 
-    var lines = ["# " + chat.title, "", "_Экспорт Basalt · " + formatDate(Date.now()) + " · модель: " + (chat.model || state.model) + "_", ""];
+    var lines = ["# " + chatDisplayTitle(chat), "", t("exportHeader", { date: formatDate(Date.now()), model: chat.model || state.model }), ""];
     chat.messages.forEach(function (message) {
       lines.push("---", "");
-      lines.push("**" + (message.role === "user" ? "Вы" : "Basalt") + "** · " + formatDate(message.createdAt));
+      lines.push("**" + (message.role === "user" ? t("you") : "Basalt") + "** · " + formatDate(message.createdAt));
       lines.push("");
       if (message.content) lines.push(message.content);
       if (message.images && message.images.length) {
-        lines.push("", "_Изображения: " + message.images.map(function (image) { return image.name; }).join(", ") + "_");
+        lines.push("", t("imagesExport", { names: message.images.map(function (image) { return image.name; }).join(", ") }));
       }
       if (message.reasoning) {
-        lines.push("", "> **Размышление**", "", message.reasoning.split("\n").map(function (line) { return "> " + line; }).join("\n"));
+        lines.push("", "> **" + t("reasoning") + "**", "", message.reasoning.split("\n").map(function (line) { return "> " + line; }).join("\n"));
       }
       if (message.error) lines.push("", "> ⚠ " + message.error);
       lines.push("");
     });
     downloadText(base + ".md", lines.join("\n"), "text/markdown;charset=utf-8");
-    toast("Экспорт Markdown готов");
+    toast(t("markdownExportReady"));
   }
 
   function branchFromMessage(messageId) {
@@ -1408,7 +1857,7 @@
     var now = Date.now();
     var branch = {
       id: uid(),
-      title: chat.title + " — ветка",
+      title: t("branchSuffix", { title: chatDisplayTitle(chat) }),
       createdAt: now,
       updatedAt: now,
       pinned: false,
@@ -1443,17 +1892,17 @@
     state.chats.push(branch);
     saveNow(branch);
     setActive(branch.id);
-    toast("Создана ветка чата");
+    toast(t("branchCreated"));
   }
 
   function copyText(text) {
     if (!text) {
-      toast("Нечего копировать");
+      toast(t("nothingToCopy"));
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        toast("Скопировано");
+        toast(t("copied"));
       }).catch(function () {
         fallbackCopy(text);
       });
@@ -1472,9 +1921,9 @@
       area.select();
       document.execCommand("copy");
       area.remove();
-      toast("Скопировано");
+      toast(t("copied"));
     } catch (e) {
-      toast("Не удалось скопировать", true);
+      toast(t("copyFailed"), true);
     }
   }
 
@@ -1483,7 +1932,7 @@
     if (!chat) return;
     var message = chat.messages.find(function (item) { return item.id === messageId; });
     if (!message) return;
-    var quoted = (message.content || (message.images.length ? "[изображение]" : "")).split("\n").map(function (line) {
+    var quoted = (message.content || (message.images.length ? t("imagePlaceholder") : "")).split("\n").map(function (line) {
       return "> " + line;
     }).join("\n");
     refs.input.value = (refs.input.value ? refs.input.value.replace(/\s*$/, "") + "\n\n" : "") + quoted + "\n\n";
@@ -1508,7 +1957,7 @@
   function openSettings() {
     var chat = activeChat();
     if (!chat) {
-      toast("Сначала создайте или выберите чат", true);
+      toast(t("createOrSelectChat"), true);
       return;
     }
     var models = modelChoices();
@@ -1519,21 +1968,21 @@
     var maxTokens = chat.settings.maxTokens;
 
     openDialog({
-      title: "Настройки чата",
+      title: t("settingsTitle"),
       html:
         '<div class="bchat-form-grid">' +
-          '<label class="bchat-field"><span>Модель</span><select data-field="model">' + options + "</select></label>" +
-          '<label class="bchat-field"><span>Системная инструкция</span><textarea data-field="system" placeholder="Необязательно. Задайте роль или правила для этого чата.">' + escapeHtml(chat.settings.system || "") + "</textarea></label>" +
-          '<label class="bchat-field"><span>Температура (0–2, пусто — по умолчанию)</span><input data-field="temperature" type="number" min="0" max="2" step="0.1" placeholder="например 0.7" value="' + (temperature === null ? "" : escapeAttr(String(temperature))) + '"></label>' +
-          '<label class="bchat-field"><span>Лимит ответа в токенах (пусто — без лимита)</span><input data-field="maxTokens" type="number" min="1" step="1" placeholder="например 4096" value="' + (maxTokens === null ? "" : escapeAttr(String(maxTokens))) + '"></label>' +
+          '<label class="bchat-field"><span>' + escapeHtml(t("model")) + '</span><select data-field="model">' + options + "</select></label>" +
+          '<label class="bchat-field"><span>' + escapeHtml(t("systemInstruction")) + '</span><textarea data-field="system" placeholder="' + escapeAttr(t("systemPlaceholder")) + '">' + escapeHtml(chat.settings.system || "") + "</textarea></label>" +
+          '<label class="bchat-field"><span>' + escapeHtml(t("temperature")) + '</span><input data-field="temperature" type="number" min="0" max="2" step="0.1" placeholder="' + escapeAttr(t("temperaturePlaceholder")) + '" value="' + (temperature === null ? "" : escapeAttr(String(temperature))) + '"></label>' +
+          '<label class="bchat-field"><span>' + escapeHtml(t("maxTokens")) + '</span><input data-field="maxTokens" type="number" min="1" step="1" placeholder="' + escapeAttr(t("maxTokensPlaceholder")) + '" value="' + (maxTokens === null ? "" : escapeAttr(String(maxTokens))) + '"></label>' +
         "</div>",
-      confirm: "Сохранить",
+      confirm: t("save"),
       validate: function (values) {
         if (values.temperature !== "" && (isNaN(Number(values.temperature)) || Number(values.temperature) < 0 || Number(values.temperature) > 2)) {
-          return "Температура должна быть числом от 0 до 2.";
+          return t("temperatureInvalid");
         }
         if (values.maxTokens !== "" && (!isFinite(Number(values.maxTokens)) || Number(values.maxTokens) < 1)) {
-          return "Лимит токенов должен быть положительным числом.";
+          return t("maxTokensInvalid");
         }
         return null;
       }
@@ -1547,24 +1996,24 @@
       saveNow(chat);
       renderTitle();
       updateComposerState();
-      toast("Настройки чата сохранены");
+      toast(t("settingsSaved"));
     });
   }
 
   function showHelp() {
     openDialog({
-      title: "Клавиши и команды",
+      title: t("helpTitle"),
       html:
         '<ul class="bchat-help-list">' +
-          "<li><span>Новый чат</span><kbd>Ctrl + N</kbd></li>" +
-          "<li><span>Поиск по истории</span><kbd>Ctrl + K</kbd></li>" +
-          "<li><span>Переключить чат 1–9</span><kbd>Ctrl + 1…9</kbd></li>" +
-          "<li><span>Отправить сообщение</span><kbd>Enter</kbd></li>" +
-          "<li><span>Перенос строки</span><kbd>Shift + Enter</kbd></li>" +
-          "<li><span>Открыть дашборд</span><kbd>/dashboard</kbd></li>" +
-          "<li><span>Команды в поле ввода</span><kbd>/</kbd></li>" +
+          "<li><span>" + escapeHtml(t("helpNewChat")) + "</span><kbd>Ctrl + N</kbd></li>" +
+          "<li><span>" + escapeHtml(t("helpSearch")) + "</span><kbd>Ctrl + K</kbd></li>" +
+          "<li><span>" + escapeHtml(t("helpSwitch")) + "</span><kbd>Ctrl + 1…9</kbd></li>" +
+          "<li><span>" + escapeHtml(t("helpSend")) + "</span><kbd>Enter</kbd></li>" +
+          "<li><span>" + escapeHtml(t("helpNewline")) + "</span><kbd>Shift + Enter</kbd></li>" +
+          "<li><span>" + escapeHtml(t("helpDashboard")) + "</span><kbd>/dashboard</kbd></li>" +
+          "<li><span>" + escapeHtml(t("helpCommands")) + "</span><kbd>/</kbd></li>" +
         "</ul>",
-      confirm: "Понятно",
+      confirm: t("gotIt"),
       cancel: false
     });
   }
@@ -1620,11 +2069,11 @@
 
   function askApiKey() {
     return openDialog({
-      title: "API-ключ Basalt",
-      message: "Сервер запросил ключ доступа. Введите ключ из конфигурации Basalt.",
+      title: t("apiKeyTitle"),
+      message: t("apiKeyMessage"),
       html: '<input class="bchat-dialog-input" data-field="key" type="password" autocomplete="off" placeholder="API key" autofocus>',
-      confirm: "Подключиться",
-      validate: function (values) { return values.key.trim() ? null : "Введите ключ."; }
+      confirm: t("connect"),
+      validate: function (values) { return values.key.trim() ? null : t("enterKey"); }
     }).then(function (result) {
       if (!result.ok) return "";
       var key = result.values.key.trim();
@@ -1651,15 +2100,15 @@
 
   function friendlyError(error) {
     if (error && error.status === 401) {
-      return "Сервер требует API-ключ. Введите его, чтобы продолжить.";
+      return t("apiKeyRequiredMessage");
     }
     if (error && error.status) {
-      return "Basalt ответил ошибкой " + error.status + ": " + (error.message || "без описания");
+      return t("apiError", { status: error.status, message: error.message || t("noDescription") });
     }
     if (error && /failed to fetch|networkerror|load failed|network request failed/i.test(error.message || "")) {
-      return "Сервер Basalt не отвечает. Проверьте, что модель загружена, и посмотрите serve.log рядом с приложением.";
+      return t("serverOffline");
     }
-    return (error && error.message) || "Не удалось получить ответ.";
+    return (error && error.message) || t("noResponse");
   }
 
   var statusPolling = false;
@@ -1670,7 +2119,7 @@
     fetch("/v1/models", { headers: authHeaders() }).then(function (response) {
       if (response.status === 401) {
         state.status = "error";
-        state.statusText = "Требуется API-ключ";
+        state.statusText = t("apiKeyRequired");
         updateComposerState();
         return null;
       }
@@ -1687,10 +2136,10 @@
       if (models.length) {
         state.model = models[0].id;
         state.status = "ready";
-        state.statusText = "Модель загружена";
+        state.statusText = t("modelLoadedStatus");
       } else {
         state.status = "loading";
-        state.statusText = "Модель загружается…";
+        state.statusText = t("modelLoading");
       }
       updateComposerState();
       renderTitle();
@@ -1698,14 +2147,14 @@
       fetch("/health", { headers: authHeaders() }).then(function (response) {
         if (response.ok) {
           state.status = "loading";
-          state.statusText = "Сервер запущен, модель загружается…";
+          state.statusText = t("serverLoading");
         } else {
           state.status = "error";
-          state.statusText = "Сервер не отвечает";
+          state.statusText = t("serverDown");
         }
       }).catch(function () {
         state.status = "error";
-        state.statusText = "Сервер не отвечает";
+        state.statusText = t("serverDown");
       }).finally(function () {
         updateComposerState();
       });
@@ -1731,16 +2180,16 @@
               renderTitle();
             }
             updateComposerState();
-            toast("Модель: " + model.id);
+            toast(t("modelToast", { id: model.id }));
           }
         });
       });
     } else {
-      items.push({ label: "Модель ещё не загружена", icon: "", action: function () { toast("Подождите загрузки модели"); } });
+      items.push({ label: t("modelNotLoaded"), icon: "", action: function () { toast(t("waitForModel")); } });
     }
     items.push({ separator: true });
     items.push({
-      label: "Проверить статус",
+      label: t("checkStatus"),
       icon: ICONS.retry,
       action: function () { refreshServerStatus(); }
     });
@@ -1936,7 +2385,7 @@
     }).catch(function (error) {
       if (error && error.name === "AbortError") {
         assistant.interrupted = true;
-        if (!assistant.content && !assistant.reasoning) assistant.error = "Генерация остановлена.";
+        if (!assistant.content && !assistant.reasoning) assistant.error = t("generationStopped");
       } else {
         assistant.error = friendlyError(error);
       }
@@ -1944,7 +2393,7 @@
       assistant.streaming = false;
       chat.updatedAt = Date.now();
       if (!assistant.content && !assistant.reasoning && !assistant.error) {
-        assistant.error = "Модель не вернула ответ.";
+        assistant.error = t("noModelResponse");
       }
       saveNow(chat);
 
@@ -1989,7 +2438,7 @@
     var imageList = (images || []).map(function (image) { return { name: image.name, dataUrl: image.dataUrl }; });
     if (!clean && !imageList.length) return;
 
-    if (!chat.messages.length && chat.title === "Новый чат") {
+    if (!chat.messages.length && isDefaultChatTitle(chat.title)) {
       chat.title = deriveTitle(clean, imageList);
     }
     chat.messages.push({
@@ -2025,14 +2474,14 @@
   function stopGeneration() {
     if (!state.generating) return;
     try { state.generating.controller.abort(); } catch (e) { /* ignore */ }
-    toast("Останавливаю генерацию…");
+    toast(t("stoppingGeneration"));
   }
 
   function retryFromMessage(messageId) {
     var chat = activeChat();
     if (!chat) return;
     if (state.generating) {
-      toast("Сначала остановите текущую генерацию", true);
+      toast(t("stopCurrentFirst"), true);
       return;
     }
     var index = chat.messages.findIndex(function (message) { return message.id === messageId; });
@@ -2076,7 +2525,7 @@
     if (state.generating) {
       state.queue.push({ chatId: chat.id, text: text, images: images });
       updateComposerState();
-      toast("Сообщение поставлено в очередь");
+      toast(t("messageQueued"));
       return;
     }
     sendMessageToChat(chat, text, images);
@@ -2089,18 +2538,18 @@
   function fileToImage(file) {
     return new Promise(function (resolve, reject) {
       if (!/^image\//.test(file.type)) {
-        reject(new Error("Это не изображение."));
+        reject(new Error(t("notImage")));
         return;
       }
       if (file.size > 8 * 1024 * 1024) {
-        reject(new Error("Изображение больше 8 МБ."));
+        reject(new Error(t("imageTooLarge")));
         return;
       }
       var reader = new FileReader();
-      reader.onerror = function () { reject(new Error("Не удалось прочитать файл.")); };
+      reader.onerror = function () { reject(new Error(t("readFileFailed"))); };
       reader.onload = function () {
         var img = new Image();
-        img.onerror = function () { reject(new Error("Не удалось открыть изображение.")); };
+        img.onerror = function () { reject(new Error(t("openImageFailed"))); };
         img.onload = function () {
           try {
             var max = 1600;
@@ -2114,9 +2563,9 @@
             ctx.drawImage(img, 0, 0, width, height);
             var dataUrl = canvas.toDataURL("image/webp", 0.86);
             if (!dataUrl || dataUrl.indexOf("data:image") !== 0) dataUrl = reader.result;
-            resolve({ name: file.name || "изображение", dataUrl: dataUrl });
+            resolve({ name: file.name || t("imageLower"), dataUrl: dataUrl });
           } catch (e) {
-            reject(new Error("Не удалось обработать изображение."));
+            reject(new Error(t("processImageFailed")));
           }
         };
         img.src = reader.result;
@@ -2132,21 +2581,21 @@
     if (!files.length) return;
     var room = 4 - state.attachments.length;
     if (room <= 0) {
-      toast("Можно прикрепить не больше 4 изображений", true);
+      toast(t("maxImages"), true);
       return;
     }
     files = files.slice(0, room);
     files.forEach(function (file) {
       fileToImage(file).then(function (image) {
         if (state.attachments.length >= 4) {
-          toast("Можно прикрепить не больше 4 изображений", true);
+          toast(t("maxImages"), true);
           return;
         }
         state.attachments.push(image);
         renderAttachments();
         updateComposerState();
       }).catch(function (error) {
-        toast(error.message || "Не удалось добавить изображение", true);
+        toast(error.message || t("addImageFailed"), true);
       });
     });
   }
@@ -2158,7 +2607,7 @@
   function requireChat() {
     var chat = activeChat();
     if (!chat) {
-      toast("Сначала создайте или выберите чат", true);
+      toast(t("createOrSelectChat"), true);
       return null;
     }
     return chat;
@@ -2173,39 +2622,39 @@
   }
 
   var SLASH_COMMANDS = [
-    { command: "/new", label: "Новый чат", hint: "Ctrl+N", action: function () { newChat(); } },
-    { command: "/settings", label: "Настройки текущего чата", hint: "", action: function () { openSettings(); } },
-    { command: "/model", label: "Выбрать модель", hint: "", action: function () { openModelMenu(); } },
-    { command: "/rename", label: "Переименовать чат", hint: "", action: function () { if (requireChat()) renameChat(state.activeId); } },
-    { command: "/pin", label: "Закрепить или открепить", hint: "", action: function () { if (requireChat()) togglePin(state.activeId); } },
-    { command: "/clear", label: "Очистить сообщения", hint: "", action: function () { clearChat(); } },
-    { command: "/delete", label: "Удалить текущий чат", hint: "", action: function () { if (requireChat()) deleteChat(state.activeId); } },
-    { command: "/export", label: "Экспорт в Markdown", hint: "", action: function () { exportChat(state.activeId, "md"); } },
-    { command: "/json", label: "Экспорт в JSON", hint: "", action: function () { exportChat(state.activeId, "json"); } },
-    { command: "/retry", label: "Повторить последний ответ", hint: "", action: function () {
+    { command: "/new", label: t("slashNewChat"), hint: "Ctrl+N", action: function () { newChat(); } },
+    { command: "/settings", label: t("slashSettings"), hint: "", action: function () { openSettings(); } },
+    { command: "/model", label: t("slashModel"), hint: "", action: function () { openModelMenu(); } },
+    { command: "/rename", label: t("slashRename"), hint: "", action: function () { if (requireChat()) renameChat(state.activeId); } },
+    { command: "/pin", label: t("slashPin"), hint: "", action: function () { if (requireChat()) togglePin(state.activeId); } },
+    { command: "/clear", label: t("slashClear"), hint: "", action: function () { clearChat(); } },
+    { command: "/delete", label: t("slashDelete"), hint: "", action: function () { if (requireChat()) deleteChat(state.activeId); } },
+    { command: "/export", label: t("slashExport"), hint: "", action: function () { exportChat(state.activeId, "md"); } },
+    { command: "/json", label: t("slashJson"), hint: "", action: function () { exportChat(state.activeId, "json"); } },
+    { command: "/retry", label: t("slashRetry"), hint: "", action: function () {
       var chat = requireChat();
       var last = lastAssistantMessage(chat);
       if (last) retryFromMessage(last.id);
-      else toast("В чате ещё нет ответа Basalt", true);
+      else toast(t("noBranchResponse"), true);
     } },
-    { command: "/branch", label: "Сделать ветку от последнего ответа", hint: "", action: function () {
+    { command: "/branch", label: t("slashBranch"), hint: "", action: function () {
       var chat = requireChat();
       var last = lastAssistantMessage(chat);
       if (last) branchFromMessage(last.id);
-      else toast("В чате ещё нет ответа Basalt", true);
+      else toast(t("noBranchResponse"), true);
     } },
-    { command: "/copy", label: "Скопировать последний ответ", hint: "", action: function () {
+    { command: "/copy", label: t("slashCopy"), hint: "", action: function () {
       var chat = requireChat();
       var last = lastAssistantMessage(chat);
       copyText(last ? (last.content || last.reasoning || "") : "");
     } },
-    { command: "/attach", label: "Прикрепить изображение", hint: "", action: function () { refs.file.click(); } },
-    { command: "/stop", label: "Остановить генерацию", hint: "Esc", action: function () {
+    { command: "/attach", label: t("slashAttach"), hint: "", action: function () { refs.file.click(); } },
+    { command: "/stop", label: t("slashStop"), hint: "Esc", action: function () {
       if (state.generating) stopGeneration();
-      else toast("Сейчас ничего не генерируется");
+      else toast(t("slashNoGeneration"));
     } },
-    { command: "/dashboard", label: "Открыть дашборд Basalt", hint: "", action: function () { showDashboard(); } },
-    { command: "/help", label: "Клавиши и команды", hint: "?", action: function () { showHelp(); } }
+    { command: "/dashboard", label: t("slashDashboard"), hint: "", action: function () { showDashboard(); } },
+    { command: "/help", label: t("slashHelp"), hint: "?", action: function () { showHelp(); } }
   ];
 
   function closeSlashMenu() {
@@ -2327,6 +2776,9 @@
 
   refs.modelButton.addEventListener("click", function () { openModelMenu(); });
   refs.dashboardButton.addEventListener("click", function () { showDashboard(); });
+  refs.langButton.addEventListener("click", function () {
+    setLanguage(lang === "ru" ? "en" : "ru");
+  });
   returnButton.addEventListener("click", function () { showChat(); });
   refs.menuButton.addEventListener("click", function () {
     if (refs.root.classList.contains("bchat-sidebar-open")) closeSidebar();
@@ -2518,7 +2970,7 @@
         if (message.streaming) {
           message.streaming = false;
           message.interrupted = true;
-          if (!message.content && !message.reasoning && !message.error) message.error = "Генерация прервана при закрытии чата.";
+          if (!message.content && !message.reasoning && !message.error) message.error = t("interruptedChat");
           dirty = true;
         }
       });
@@ -2554,10 +3006,10 @@
       renderAll();
       refreshServerStatus();
       setInterval(refreshServerStatus, 20000);
-      if (pruned) toast("Удалены старые архивные чаты: " + pruned);
+      if (pruned) toast(t("removedArchived", { n: pruned }));
     }).catch(function () {
       renderAll();
-      toast("Не удалось загрузить историю чатов", true);
+      toast(t("historyLoadFailed"), true);
     });
   }
 

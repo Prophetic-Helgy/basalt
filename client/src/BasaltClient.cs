@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Runtime.InteropServices;
@@ -26,7 +27,8 @@ namespace Basalt.Client
             {
                 if (!created)
                 {
-                    MessageBox.Show("Basalt уже запущен.", "Basalt",
+                    MessageBox.Show(
+                        Ui.T("Basalt уже запущен.", "Basalt is already running."), "Basalt",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
@@ -50,6 +52,62 @@ namespace Basalt.Client
 
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SetCurrentProcessExplicitAppUserModelID(string appId);
+    }
+
+    // Native strings follow the language chosen in the chat UI; the file
+    // sits next to the executable so the choice survives restarts.
+    internal static class Ui
+    {
+        private static readonly string LanguageFile =
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "language.txt");
+        private static bool _russian = DetectRussian();
+
+        public static bool Russian { get { return _russian; } }
+
+        public static string T(string ru, string en)
+        {
+            return _russian ? ru : en;
+        }
+
+        public static void SetLanguage(string code)
+        {
+            if (code != "ru" && code != "en") return;
+            _russian = code == "ru";
+            try { File.WriteAllText(LanguageFile, code + Environment.NewLine); }
+            catch { }
+        }
+
+        private static bool DetectRussian()
+        {
+            try
+            {
+                if (File.Exists(LanguageFile))
+                {
+                    var code = File.ReadAllText(LanguageFile).Trim().ToLowerInvariant();
+                    if (code == "en") return false;
+                    if (code == "ru") return true;
+                }
+            }
+            catch { }
+            return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";
+        }
+    }
+
+    // Exposed to chat.js through WebView2.AddHostObjectToScript so the
+    // language toggle also updates native dialogs and the splash screen.
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    public sealed class BasaltHost
+    {
+        public string GetLanguage()
+        {
+            return Ui.Russian ? "ru" : "en";
+        }
+
+        public void SetLanguage(string language)
+        {
+            Ui.SetLanguage(language);
+        }
     }
 
     internal static class BasaltServer
@@ -104,14 +162,15 @@ namespace Basalt.Client
             var script = Path.Combine(BaseDir, "start-basalt.bat");
             if (!File.Exists(script))
                 throw new InvalidOperationException(
-                    "Не найден start-basalt.bat в " + BaseDir + ".");
+                    Ui.T("Не найден start-basalt.bat в ", "start-basalt.bat was not found in ") +
+                    BaseDir + ".");
 
             try { File.WriteAllText(ServerLog, string.Empty); } catch { }
 
             var psi = new ProcessStartInfo
             {
                 FileName = Path.Combine(Environment.SystemDirectory, "cmd.exe"),
-                Arguments = "/c \"" + Path.GetFileName(script) + "\"",
+                Arguments = "/d /c \"" + script + "\"",
                 WorkingDirectory = BaseDir,
                 UseShellExecute = false,
                 CreateNoWindow = true,
@@ -138,7 +197,9 @@ namespace Basalt.Client
             }
             catch (Exception ex)
             {
-                throw new InvalidOperationException("Не удалось запустить сервер Basalt: " + ex.Message, ex);
+                throw new InvalidOperationException(
+                    Ui.T("Не удалось запустить сервер Basalt: ",
+                         "Could not start the Basalt server: ") + ex.Message, ex);
             }
         }
 
@@ -260,7 +321,7 @@ namespace Basalt.Client
         private bool _closing;
         private bool _chatInjected;
         private bool _chatInjecting;
-        private string _status = "Запуск сервера…";
+        private string _status = Ui.T("Запуск сервера…", "Starting server…");
 
         public MainForm()
         {
@@ -309,21 +370,25 @@ namespace Basalt.Client
             try
             {
                 BasaltServer.EnsureStarted();
-                SetStatus("Загрузка модели Qwen4… 23 ГБ в VRAM");
+                SetStatus(Ui.T("Загрузка модели Qwen4… 23 ГБ в VRAM",
+                               "Loading Qwen4… 23 GB into VRAM"));
                 var up = await Task.Run(() => BasaltServer.WaitUntilUp(300000));
                 if (_closing) return;
                 if (!up)
                 {
                     MessageBox.Show(this,
-                        "Сервер Basalt не ответил за 5 минут.\n\n" +
-                        "Лог: " + BasaltServer.LogPath + "\n" +
-                        "Проверьте, что карта свободна (Strata не запущена) и модель на месте.",
+                        Ui.T("Сервер Basalt не ответил за 5 минут.\n\n",
+                             "The Basalt server did not respond within 5 minutes.\n\n") +
+                        Ui.T("Лог: ", "Log: ") + BasaltServer.LogPath + "\n" +
+                        Ui.T("Проверьте, что карта свободна (Strata не запущена) и модель на месте.",
+                             "Check that the GPU is free (Strata is not running) " +
+                             "and that the model is in place."),
                         "Basalt", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     Close();
                     return;
                 }
 
-                SetStatus("Открытие интерфейса…");
+                SetStatus(Ui.T("Открытие интерфейса…", "Opening the interface…"));
                 await _web.EnsureCoreWebView2Async(null);
                 if (_closing) return;
 
@@ -331,6 +396,15 @@ namespace Basalt.Client
                 settings.AreDefaultContextMenusEnabled = false;
                 settings.AreDevToolsEnabled = false;
                 settings.IsStatusBarEnabled = false;
+
+                try
+                {
+                    _web.CoreWebView2.AddHostObjectToScript("basaltHost", new BasaltHost());
+                }
+                catch (Exception ex)
+                {
+                    LogChatError("Could not expose basaltHost: " + ex.Message);
+                }
 
                 _web.CoreWebView2.NewWindowRequested += OnNewWindowRequested;
                 _web.CoreWebView2.DownloadStarting += OnDownloadStarting;
@@ -349,8 +423,9 @@ namespace Basalt.Client
             {
                 if (_closing) return;
                 MessageBox.Show(this,
-                    "Не удалось открыть окно Basalt.\n\n" + ex.Message +
-                    "\n\nЛог сервера: " + BasaltServer.LogPath,
+                    Ui.T("Не удалось открыть окно Basalt.\n\n",
+                         "Could not open the Basalt window.\n\n") + ex.Message +
+                    Ui.T("\n\nЛог сервера: ", "\n\nServer log: ") + BasaltServer.LogPath,
                     "Basalt", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Close();
             }
@@ -384,9 +459,11 @@ namespace Basalt.Client
 
                 using (var dialog = new SaveFileDialog())
                 {
-                    dialog.Title = "Сохранить файл";
+                    dialog.Title = Ui.T("Сохранить файл", "Save file");
                     dialog.FileName = suggested;
-                    dialog.Filter = "Markdown (*.md)|*.md|JSON (*.json)|*.json|Все файлы (*.*)|*.*";
+                    dialog.Filter = Ui.T(
+                        "Markdown (*.md)|*.md|JSON (*.json)|*.json|Все файлы (*.*)|*.*",
+                        "Markdown (*.md)|*.md|JSON (*.json)|*.json|All files (*.*)|*.*");
                     dialog.FilterIndex = suggested.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ? 2 : 1;
                     if (dialog.ShowDialog(this) != DialogResult.OK)
                     {

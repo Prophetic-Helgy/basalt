@@ -15,6 +15,8 @@ or JS only needs a client restart, not a rebuild.
 
 - **Chats:** create (`Ctrl+N`), switch (`Ctrl+1…9`), rename, pin, duplicate,
   archive, delete, and export to Markdown or JSON.
+- **English and Russian UI:** the sidebar globe switches the chat, native
+  dialogs and splash screen; the choice survives restarts.
 - **Search:** `Ctrl+K` filters by title and message text.
 - **Generation:** SSE streaming, visible reasoning, token/speed stats, stop,
   queued messages, retry, branch from an answer, quote into the composer, copy.
@@ -32,7 +34,8 @@ or JS only needs a client restart, not a rebuild.
 
 Chats are stored locally in the WebView2 profile: IndexedDB `basalt-chat`
 (store `chats`), with `localStorage` (`basalt.chats.v1`) as a fallback; the
-active chat id is `basalt.activeChat`. The server keeps no history.
+active chat id is `basalt.activeChat`. The UI language is `basalt.lang`, with
+`client\language.txt` for the native window. The server keeps no history.
 
 ## Requirements
 
